@@ -4,6 +4,9 @@ import { useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { IoChatbubble } from 'react-icons/io5'
 import { FaWhatsapp } from 'react-icons/fa'
+import { useI18n } from '../app/providers/i18nContext.js'
+import { normalizeLoadingPath } from '../lib/loadingNavigation.js'
+import { buildWhatsAppUrl, WEBONES_WHATSAPP_NUMBER } from '../lib/whatsapp.js'
 import { useUIStore } from '../store/useUIStore.js'
 import ChatbotWindow from './ChatbotWindow'
 
@@ -19,13 +22,19 @@ const SECTION_MAP = [
   { pattern: /^\/stay(\/|$)|\/hostel|kite-club-hotel|4-stars-hotel|\/acommodation\//, message: 'Hola, Kite Club! Quiero mas información sobre el hospedaje' },
 ]
 
-function getWhatsAppHref(pathname) {
+function getWhatsAppHref(pathname, webonesMessage) {
+  // The home page button contacts WebOnes; every other page contacts the club.
+  if (normalizeLoadingPath(pathname) === '/home') {
+    return buildWhatsAppUrl(webonesMessage, WEBONES_WHATSAPP_NUMBER)
+  }
+
   const match = SECTION_MAP.find(({ pattern }) => pattern.test(pathname))
   const text = match ? match.message : 'Hola, Kite Club! Quiero mas información'
   return `https://wa.me/51996557689?text=${encodeURIComponent(text)}`
 }
 
 function ActionHub() {
+  const { t } = useI18n()
   const { isMobileMenuOpen } = useUIStore()
   const location = useLocation()
   const [isOpen, setIsOpen] = useState(false)
@@ -70,7 +79,7 @@ function ActionHub() {
       icon: FaWhatsapp,
       color: 'bg-[#25D366]',
       iconColor: 'text-white',
-      href: getWhatsAppHref(location.pathname),
+      href: getWhatsAppHref(location.pathname, t('hero.whatsappMessage')),
       label: 'WhatsApp',
     },
   ]

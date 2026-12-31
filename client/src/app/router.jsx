@@ -4,6 +4,7 @@ import MainLayout from './layouts/MainLayout.jsx'
 import LoadingPage from '../pages/LoadingPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import LegacyServicesRedirect from './components/LegacyServicesRedirect.jsx'
+import { BASE_PATH } from '../lib/routes.js'
 
 const HomePage = lazy(() => import('../pages/HomePage.jsx'))
 const TripsPage = lazy(() => import('../pages/TripsPage.jsx'))
@@ -99,4 +100,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+], { basename: BASE_PATH || '/' })

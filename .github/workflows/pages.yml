@@ -1,0 +1,45 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    # Solo en este repositorio: la web oficial se publica desde Vercel.
+    if: github.repository == 'web0nes/Mancora-Kite-Club'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+        working-directory: client
+      - run: npm run build
+        working-directory: client
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+      # Pages muestra 404.html en las rutas sin archivo propio; el router las resuelve.
+      - run: cp client/dist/index.html client/dist/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: client/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

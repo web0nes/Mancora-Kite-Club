@@ -1,4 +1,6 @@
 import { seoImages } from '../config/images.js'
+import { SITE_URL } from '../config/seoMeta.js'
+import { BASE_PATH } from './routes.js'
 
 function ensureMetaTag(selector, attributeName, attributeValue) {
   let tag = document.querySelector(selector)
@@ -26,7 +28,8 @@ function ensureLinkTag(selector, rel) {
 
 function toAbsoluteUrl(path) {
   if (/^https?:\/\//i.test(path)) return path
-  const origin = window.location.origin
+  // Copies served from a subfolder point search engines to the official site.
+  const origin = BASE_PATH ? SITE_URL : window.location.origin
   return new URL(path, origin).toString()
 }
 

@@ -1,3 +1,13 @@
+/** Folder the site is served from: '' at a domain root, '/<repo>' on GitHub Pages. */
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+/** Turn a rendered href into a router path by removing BASE_PATH. */
+export function stripBasePath(href) {
+  if (!BASE_PATH || !href) return href
+  if (href === BASE_PATH) return '/'
+  return href.startsWith(`${BASE_PATH}/`) ? href.slice(BASE_PATH.length) : href
+}
+
 /**
  * Prepend language prefix to a path.
  * EN paths have no prefix; ES gets /esp, FR gets /fr.

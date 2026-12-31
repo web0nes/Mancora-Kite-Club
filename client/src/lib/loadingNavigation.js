@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { stripBasePath } from './routes.js'
 
 export const LOADING_ROUTE_PATH = '/loading'
 
@@ -168,7 +169,7 @@ export function useLoadingNavigationInterceptor() {
         return
       }
 
-      const href = anchor.getAttribute('href')
+      const href = stripBasePath(anchor.getAttribute('href'))
       const currentPath = getCurrentFullPath(location)
       const targetPath = resolveNavigationTarget(href)
 
