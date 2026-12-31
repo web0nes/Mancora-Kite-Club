@@ -36,7 +36,8 @@
     "title": "Mancora Kite Club",
     "eyebrow": "Máncora, Pérou",
     "subtitle": "Kitesurf / Wingfoil à Máncora + débutant/pro + sécurité + coaching + analyse vidéo",
-    "cta": "Réserver sur WhatsApp"
+    "cta": "Réserver sur WhatsApp",
+    "whatsappMessage": "Bonjour WebOnes, j'ai vu le site de Mancora Kite Club. Je souhaite des informations et un devis pour un site web similaire, un système de gestion de l'information ou un autre logiciel."
   },
   "community": {
     "label": "L'ambiance",
@@ -649,7 +650,65 @@
       "cardTitle": "Coaching avancé de Wave Riding",
       "cardDescription": "Coaching avancé en vagues. Inclut le transport vers les meilleurs spots du nord du Pérou.",
       "priceSuffix": " / session",
-      "cta": "Réserver le coaching"
+      "cta": "Réserver le coaching",
+      "hero": {
+        "eyebrow": "Máncora, Pérou",
+        "title": "Coaching Wave Riding au Club"
+      },
+      "intro": {
+        "hoverAlt": "Kitesurfeur sur une vague du nord du Pérou"
+      },
+      "pricing": {
+        "privateTitle": "Sessions de coaching individuel",
+        "privateDescription": "Coaching avancé avec des pros locaux et analyse vidéo, session par session."
+      },
+      "private": {
+        "session": {
+          "title": "Session Wave Riding",
+          "duration": "Session individuelle",
+          "price": "$80 USD / session",
+          "features": [
+            "Transport vers le meilleur spot du jour",
+            "Coaching personnalisé avec des pros locaux",
+            "Analyse vidéo image par image",
+            "Pour riders intermédiaires et avancés"
+          ]
+        }
+      },
+      "benefits": {
+        "title": "Avantages",
+        "subtitle": "Tout ce qu’il faut pour progresser dans les vagues"
+      },
+      "steps": {
+        "title": "Comment se déroule votre session",
+        "subtitle": "Du choix du spot à l’analyse de vos vagues en vidéo.",
+        "items": {
+          "spot": {
+            "title": "Nous choisissons le spot",
+            "label": "Étape 1",
+            "features": [
+              "Houle et vent vérifiés en direct",
+              "Transport vers le meilleur break du jour"
+            ]
+          },
+          "water": {
+            "title": "Vous naviguez avec votre coach",
+            "label": "Étape 2",
+            "features": [
+              "Timing et positionnement",
+              "Lecture et choix des vagues"
+            ]
+          },
+          "video": {
+            "title": "Nous analysons la vidéo",
+            "label": "Étape 3",
+            "features": [
+              "Analyse image par image",
+              "Vous voyez exactement où progresser"
+            ]
+          }
+        }
+      }
     },
     "tripsDownwinds": {
       "title": "Trips & Downwinds",
@@ -658,12 +717,91 @@
         "dayTrips": {
           "title": "Day trips / Spot trips",
           "description": "Explorez les meilleurs spots de vagues et profitez de surf safaris le long du nord du Pérou.",
-          "price": "$50 - $60 USD / jour"
+          "price": "$50 - $60 USD / jour",
+          "duration": "1 jour",
+          "features": [
+            "Les meilleurs spots de vagues du nord",
+            "Surf safaris le long de la côte",
+            "Nous gérons le transport et le repérage"
+          ]
         },
         "downwinds": {
           "title": "Downwinds guidés",
           "description": "Routes downwind excitantes avec support logistique complet.",
-          "price": "$50 - $60 USD / jour"
+          "price": "$50 - $60 USD / jour",
+          "duration": "1 jour",
+          "features": [
+            "Itinéraires côtiers guidés",
+            "Véhicules 4×4 d'assistance",
+            "Sécurité en bateau sur chaque itinéraire"
+          ]
+        },
+        "threeDays": {
+          "title": "Trip kitesurf de 3 jours",
+          "duration": "3 jours consécutifs",
+          "price": "$160 USD",
+          "features": [
+            "3 kite safaris, un par jour",
+            "3 sessions techniques avec analyse",
+            "Photos professionnelles chaque jour",
+            "Transport, snacks et eau"
+          ]
+        },
+        "sevenDays": {
+          "title": "Expérience kitesurf de 7 jours",
+          "duration": "7 jours",
+          "price": "$350 USD",
+          "features": [
+            "7 kite safaris vers les meilleurs spots",
+            "7 sessions techniques personnalisées",
+            "Analyse vidéo et débriefing",
+            "Photos quotidiennes et vidéo drone"
+          ]
+        }
+      },
+      "hero": {
+        "eyebrow": "Máncora, Pérou",
+        "title": "Trips & Downwinds avec le Club"
+      },
+      "intro": {
+        "hoverAlt": "Riders marchant vers l'eau sur une plage isolée"
+      },
+      "pricing": {
+        "privateTitle": "Choisissez votre trip",
+        "privateDescription": "D'une escapade d'une journée à une semaine complète sur la côte. Pour les riders intermédiaires et avancés."
+      },
+      "benefits": {
+        "title": "Avantages",
+        "subtitle": "Nous gérons tout pour que vous ne pensiez qu'à naviguer"
+      },
+      "steps": {
+        "title": "Comment se passe votre trip",
+        "subtitle": "Vous apportez l'énergie, nous gérons la logistique.",
+        "items": {
+          "route": {
+            "title": "Nous préparons l'itinéraire",
+            "label": "Étape 1",
+            "features": [
+              "Nous vérifions le vent et la houle",
+              "Nous choisissons des spots à votre niveau"
+            ]
+          },
+          "transport": {
+            "title": "Nous vous emmenons",
+            "label": "Étape 2",
+            "features": [
+              "Transport depuis Máncora",
+              "Véhicules d'assistance sur les downwinds"
+            ]
+          },
+          "ride": {
+            "title": "Vous naviguez accompagné",
+            "label": "Étape 3",
+            "features": [
+              "Des guides locaux avec vous",
+              "Nous veillons à la sécurité sur l'itinéraire"
+            ]
+          }
         }
       }
     },
@@ -682,6 +820,51 @@
         "wingfoil": "Setup Wingfoil",
         "surfboard": "Planche de surf",
         "sup": "Planche SUP"
+      },
+      "hero": {
+        "eyebrow": "Máncora, Pérou",
+        "title": "Location de matériel au Club"
+      },
+      "intro": {
+        "hoverAlt": "Rider portant une wing et une planche de foil sur la plage"
+      },
+      "pricing": {
+        "privateTitle": "Tarifs de location",
+        "privateDescription": "Louez à la journée ou pour plusieurs jours. Le matériel de kitesurf se loue aussi à l’heure."
+      },
+      "benefits": {
+        "title": "Avantages",
+        "subtitle": "Du matériel fiable sans frais d’excédent de bagages"
+      },
+      "steps": {
+        "title": "Comment fonctionne la location",
+        "subtitle": "Choisissez votre matériel, naviguez et rendez-le. Sans tracas.",
+        "items": {
+          "choose": {
+            "title": "Choisissez votre matériel",
+            "label": "Étape 1",
+            "features": [
+              "Kitesurf, wingfoil, surf ou SUP",
+              "Pour 1, 3 ou 7 jours"
+            ]
+          },
+          "check": {
+            "title": "Nous le préparons",
+            "label": "Étape 2",
+            "features": [
+              "Matériel vérifié et préparé chaque matin",
+              "Barres, lignes et leashes inspectés"
+            ]
+          },
+          "ride": {
+            "title": "Naviguez et rendez-le",
+            "label": "Étape 3",
+            "features": [
+              "Utilisez-le toute la journée",
+              "Rendez-le quand vous avez fini"
+            ]
+          }
+        }
       }
     },
     "surfSup": {

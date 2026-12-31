@@ -85,3 +85,18 @@ img {
 }
 
 .cta-pulse { animation: ctaPulse 2.5s ease-in-out infinite; }
+
+/* Footer credit: soft glow so the name reads as a link */
+.credit-glow {
+  text-shadow: 0 0 8px rgb(250 204 21 / 0.55);
+  animation: creditGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes creditGlow {
+  0%, 100% { text-shadow: 0 0 6px rgb(250 204 21 / 0.35); }
+  50% { text-shadow: 0 0 10px rgb(250 204 21 / 0.95), 0 0 22px rgb(250 204 21 / 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credit-glow { animation: none; }
+}

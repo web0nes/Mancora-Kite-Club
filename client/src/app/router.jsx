@@ -22,6 +22,7 @@ const KitesurfLessonsPage = lazy(() => import('../pages/services/KitesurfLessons
 const WingfoilLessonsPage = lazy(() => import('../pages/services/WingfoilLessonsPage.jsx'))
 const WaveRidingCoachingPage = lazy(() => import('../pages/services/WaveRidingCoachingPage.jsx'))
 const TripsDownwindsPage = lazy(() => import('../pages/services/TripsDownwindsPage.jsx'))
+const RentGearPage = lazy(() => import('../pages/services/RentGearPage.jsx'))
 const SurfSupPage = lazy(() => import('../pages/services/SurfSupPage.jsx'))
 const BeginnersGuidePage = lazy(() => import('../pages/BeginnersGuidePage.jsx'))
 
@@ -52,7 +53,7 @@ const SITE_ROUTES = [
   { path: 'services/wingfoil-lessons', element: <WingfoilLessonsPage /> },
   { path: 'services/wave-riding-coaching', element: <WaveRidingCoachingPage /> },
   { path: 'services/trips-downwinds', element: <TripsDownwindsPage /> },
-  { path: 'services/rent-gear', element: <LegacyServicesRedirect /> },
+  { path: 'services/rent-gear', element: <RentGearPage /> },
   { path: 'services/surf-sup', element: <SurfSupPage /> },
 
   { path: 'learn/kitesurf', element: <Navigate to="/services/kitesurf-lessons" replace /> },

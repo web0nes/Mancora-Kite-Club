@@ -275,7 +275,7 @@ export const PAGE_SEO = Object.freeze({
     },
   }),
   rentGear: Object.freeze({
-    paths: [],
+    paths: ['/services/rent-gear', '/esp/services/rent-gear', '/fr/services/rent-gear'],
     title: 'Kitesurf & Wingfoil Gear Rental in Máncora | Mancora Kite Club',
     description:
       'Rent premium kitesurfing and wingfoiling equipment in Máncora, Peru. Top international brands, well-maintained kites, boards, foils, and safety gear.',
@@ -287,12 +287,12 @@ export const PAGE_SEO = Object.freeze({
       'gear rental mancora',
     ],
     image: OG_IMAGES.classes,
-    canonicalPath: '/services',
+    canonicalPath: '/services/rent-gear',
     hreflang: {
-      en: '/services',
-      es: '/esp/services',
-      fr: '/fr/services',
-      default: '/services',
+      en: '/services/rent-gear',
+      es: '/esp/services/rent-gear',
+      fr: '/fr/services/rent-gear',
+      default: '/services/rent-gear',
     },
   }),
   surfSup: Object.freeze({

@@ -1,6 +1,6 @@
 import { FaWhatsapp } from 'react-icons/fa'
 import FullscreenHero from '../../components/ui/FullscreenHero.jsx'
-import { buildWhatsAppUrl, defaultInquiryMessage } from '../../lib/whatsapp.js'
+import { buildWhatsAppUrl, WEBONES_WHATSAPP_NUMBER } from '../../lib/whatsapp.js'
 import { useI18n } from '../../app/providers/i18nContext.js'
 import { HOME_HERO_SLIDES } from './homeContent.js'
 
@@ -15,7 +15,7 @@ function Hero() {
       slides={HOME_HERO_SLIDES}
       actions={[
         {
-          href: buildWhatsAppUrl(defaultInquiryMessage('Mancora Kite Club')),
+          href: buildWhatsAppUrl(t('hero.whatsappMessage'), WEBONES_WHATSAPP_NUMBER),
           label: t('hero.cta'),
           icon: FaWhatsapp,
           external: true,

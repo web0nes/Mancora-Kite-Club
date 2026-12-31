@@ -1,15 +1,13 @@
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
 import { useI18n } from "../../app/providers/i18nContext"
+import { RENTAL_GEAR } from "./classesData"
+
+const getRate = (item, period) =>
+  item.rates.find(({ labelKey }) => labelKey.endsWith(`.${period}`))?.price ?? "-"
 
 function RentGear() {
   const { t } = useI18n()
-  const GEAR = [
-    { typeKey: "classes.rentGear.items.kitesurf", hour: "$30 USD", day: "$60 USD", days3: "$160 USD", days7: "$350 USD" },
-    { typeKey: "classes.rentGear.items.wingfoil", hour: "-", day: "$60 USD", days3: "$160 USD", days7: "$350 USD" },
-    { typeKey: "classes.rentGear.items.surfboard", hour: "-", day: "$15 USD", days3: "$40 USD", days7: "$80 USD" },
-    { typeKey: "classes.rentGear.items.sup", hour: "-", day: "$30 USD", days3: "$75 USD", days7: "$150 USD" }
-  ]
 
   return (
     <section id="rent-gear" className="relative scroll-mt-24 bg-gradient-to-b from-[#0f2e2c] to-[#0A0F14] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-28">
@@ -44,7 +42,7 @@ function RentGear() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
-              {GEAR.map((item, i) => (
+              {RENTAL_GEAR.map((item, i) => (
                 <motion.tr
                   key={i}
                   initial={{ opacity: 0 }}
@@ -53,11 +51,11 @@ function RentGear() {
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                   className="hover:bg-white/5 transition"
                 >
-                  <td className="px-6 py-5 font-medium">{t(item.typeKey)}</td>
-                  <td className="px-6 py-5 text-white/80">{item.hour}</td>
-                  <td className="px-6 py-5 text-white/80">{item.day}</td>
-                  <td className="px-6 py-5 text-white/80">{item.days3}</td>
-                  <td className="px-6 py-5 text-white/80">{item.days7}</td>
+                  <td className="px-6 py-5 font-medium">{t(item.titleKey)}</td>
+                  <td className="px-6 py-5 text-white/80">{getRate(item, "oneHour")}</td>
+                  <td className="px-6 py-5 text-white/80">{getRate(item, "oneDay")}</td>
+                  <td className="px-6 py-5 text-white/80">{getRate(item, "threeDays")}</td>
+                  <td className="px-6 py-5 text-white/80">{getRate(item, "sevenDays")}</td>
                 </motion.tr>
               ))}
             </tbody>

@@ -38,7 +38,7 @@ const BASE_NAV_ITEMS = [
       },
       {
         labelKey: 'servicesNav.waveRidingCoaching',
-        path: '/services',
+        path: '/services/wave-riding-coaching',
       },
     ],
   },

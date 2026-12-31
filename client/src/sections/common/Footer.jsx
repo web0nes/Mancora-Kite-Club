@@ -130,7 +130,7 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link className="inline-flex min-h-10 items-center transition-colors hover:text-white" to={localizePath('/services', currentLang)}>
+                <Link className="inline-flex min-h-10 items-center transition-colors hover:text-white" to={localizePath('/services/rent-gear', currentLang)}>
                   {t('footer.rentGear')}
                 </Link>
               </li>
@@ -206,10 +206,18 @@ function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-4 pt-8 text-center lg:flex-row lg:justify-center">
+        <div className="flex flex-col items-center gap-3 pt-8 text-center">
           <p className="max-w-md text-xs leading-6 text-white">
             {t('footer.rights')}
           </p>
+          <a
+            href="https://webones.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="credit-glow text-sm font-bold tracking-widest text-yellow-400 underline decoration-yellow-400/50 underline-offset-4 transition-colors hover:text-yellow-200 hover:decoration-yellow-200"
+          >
+            by @web0nes
+          </a>
         </div>
 
         <div className="mt-8 pt-8 text-center">

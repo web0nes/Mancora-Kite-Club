@@ -5,7 +5,7 @@ import { useI18n } from "../../app/providers/i18nContext"
 
 function ClassesSteps({ config = KITESURF_CONFIG }) {
   const { t } = useI18n()
-  const privateClasses = config.privateClasses.map((item) => translateClassItem(item, t))
+  const steps = (config.steps || config.privateClasses).map((item) => translateClassItem(item, t))
 
   return (
     <section className="relative bg-[#0f1416] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-28">
@@ -31,7 +31,7 @@ function ClassesSteps({ config = KITESURF_CONFIG }) {
         <div className="absolute left-1/2 top-0 hidden h-full w-1 -translate-x-1/2 bg-gradient-to-b from-cyan-400 to-transparent md:block" />
 
         <div className="space-y-16 sm:space-y-20 lg:space-y-24">
-          {privateClasses.map((item, index) => (
+          {steps.map((item, index) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 40 }}
@@ -64,10 +64,12 @@ function ClassesSteps({ config = KITESURF_CONFIG }) {
                 <span className="text-sm uppercase tracking-wider text-gray-400">
                   {item.duration}
                 </span>
-                <div className="my-4 text-2xl font-bold text-cyan-400">
-                  {item.price}
-                </div>
-                <ul className="space-y-2 mb-6">
+                {item.price && (
+                  <div className="my-4 text-2xl font-bold text-cyan-400">
+                    {item.price}
+                  </div>
+                )}
+                <ul className={item.price ? "space-y-2 mb-6" : "space-y-2 mt-6"}>
                   {item.features.map((feature, i) => (
                     <li
                       key={i}
@@ -78,14 +80,16 @@ function ClassesSteps({ config = KITESURF_CONFIG }) {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={buildWhatsAppUrl(buildClassInquiryMessage(item))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-cyan-400 px-6 py-3 font-bold text-[#0f1416] transition hover:bg-white sm:w-auto"
-                >
-                  {t("classes.common.bookNow")}
-                </a>
+                {item.price && (
+                  <a
+                    href={buildWhatsAppUrl(buildClassInquiryMessage(item))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-cyan-400 px-6 py-3 font-bold text-[#0f1416] transition hover:bg-white sm:w-auto"
+                  >
+                    {t("classes.common.bookNow")}
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}

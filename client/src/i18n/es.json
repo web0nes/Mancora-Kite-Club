@@ -36,7 +36,8 @@
     "title": "Mancora Kite Club",
     "eyebrow": "Máncora, Perú",
     "subtitle": "Kitesurf / Wingfoil en Máncora, para principiantes y riders avanzados, con seguridad, coaching y análisis de video.",
-    "cta": "Reserva por WhatsApp"
+    "cta": "Reserva por WhatsApp",
+    "whatsappMessage": "Hola WebOnes, vi la página de Mancora Kite Club. Quiero información y una cotización para una página web similar, un sistema de gestión de información u otro software."
   },
   "community": {
     "label": "La Vibra",
@@ -649,7 +650,65 @@
       "cardTitle": "Coaching avanzado de wave riding",
       "cardDescription": "Coaching avanzado en olas. Incluye transporte a los mejores spots del norte de Perú.",
       "priceSuffix": " / sesión",
-      "cta": "Reserva coaching"
+      "cta": "Reserva coaching",
+      "hero": {
+        "eyebrow": "Máncora, Perú",
+        "title": "Coaching de Wave Riding en El Club"
+      },
+      "intro": {
+        "hoverAlt": "Kitesurfista en una ola del norte de Perú"
+      },
+      "pricing": {
+        "privateTitle": "Sesiones de coaching uno a uno",
+        "privateDescription": "Coaching avanzado con pros locales y análisis de video, sesión por sesión."
+      },
+      "private": {
+        "session": {
+          "title": "Sesión de Wave Riding",
+          "duration": "Sesión uno a uno",
+          "price": "$80 USD / sesión",
+          "features": [
+            "Transporte al mejor spot del día",
+            "Coaching personalizado con pros locales",
+            "Revisión de video cuadro a cuadro",
+            "Para riders intermedios y avanzados"
+          ]
+        }
+      },
+      "benefits": {
+        "title": "Beneficios",
+        "subtitle": "Todo lo que necesitas para subir tu nivel en olas"
+      },
+      "steps": {
+        "title": "Cómo es tu sesión",
+        "subtitle": "Desde elegir el spot hasta revisar tus olas en video.",
+        "items": {
+          "spot": {
+            "title": "Elegimos el spot",
+            "label": "Paso 1",
+            "features": [
+              "Revisamos swell y viento en vivo",
+              "Te llevamos al mejor quiebre del día"
+            ]
+          },
+          "water": {
+            "title": "Navegas con tu coach",
+            "label": "Paso 2",
+            "features": [
+              "Timing y posicionamiento",
+              "Lectura y selección de olas"
+            ]
+          },
+          "video": {
+            "title": "Revisamos el video",
+            "label": "Paso 3",
+            "features": [
+              "Análisis cuadro a cuadro",
+              "Ves exactamente dónde mejorar"
+            ]
+          }
+        }
+      }
     },
     "tripsDownwinds": {
       "title": "Trips & Downwinds",
@@ -658,12 +717,91 @@
         "dayTrips": {
           "title": "Day trips / Spot trips",
           "description": "Explora los mejores wave spots y realiza surf safaris a lo largo del norte de Perú.",
-          "price": "$50 - $60 USD / día"
+          "price": "$50 - $60 USD / día",
+          "duration": "1 día",
+          "features": [
+            "Los mejores wave spots del norte",
+            "Surf safaris por la costa",
+            "Nos encargamos del transporte y el spotting"
+          ]
         },
         "downwinds": {
           "title": "Downwinds guiados",
           "description": "Rutas emocionantes de downwind con apoyo logístico completo.",
-          "price": "$50 - $60 USD / día"
+          "price": "$50 - $60 USD / día",
+          "duration": "1 día",
+          "features": [
+            "Rutas guiadas por la costa",
+            "Vehículos 4×4 de apoyo",
+            "Seguridad en bote en cada ruta"
+          ]
+        },
+        "threeDays": {
+          "title": "Viaje de kitesurf de 3 días",
+          "duration": "3 días seguidos",
+          "price": "$160 USD",
+          "features": [
+            "3 kite safaris, uno por día",
+            "3 sesiones técnicas con análisis",
+            "Fotos profesionales cada día",
+            "Transporte, snacks y agua"
+          ]
+        },
+        "sevenDays": {
+          "title": "Experiencia de kitesurf de 7 días",
+          "duration": "7 días",
+          "price": "$350 USD",
+          "features": [
+            "7 kite safaris a los mejores spots",
+            "7 sesiones técnicas personalizadas",
+            "Análisis de video y revisión",
+            "Fotos diarias y video con drone"
+          ]
+        }
+      },
+      "hero": {
+        "eyebrow": "Máncora, Perú",
+        "title": "Viajes & Downwinds con El Club"
+      },
+      "intro": {
+        "hoverAlt": "Riders caminando hacia el mar en una playa remota"
+      },
+      "pricing": {
+        "privateTitle": "Elige tu viaje",
+        "privateDescription": "Desde una escapada de un día hasta una semana completa en la costa. Para riders intermedios y avanzados."
+      },
+      "benefits": {
+        "title": "Beneficios",
+        "subtitle": "Nos encargamos de todo para que solo pienses en navegar"
+      },
+      "steps": {
+        "title": "Cómo es tu viaje",
+        "subtitle": "Tú pones las ganas, nosotros la logística.",
+        "items": {
+          "route": {
+            "title": "Planeamos la ruta",
+            "label": "Paso 1",
+            "features": [
+              "Revisamos viento y swell",
+              "Elegimos spots para tu nivel"
+            ]
+          },
+          "transport": {
+            "title": "Te llevamos",
+            "label": "Paso 2",
+            "features": [
+              "Transporte desde Máncora",
+              "Vehículos de apoyo en los downwinds"
+            ]
+          },
+          "ride": {
+            "title": "Navegas acompañado",
+            "label": "Paso 3",
+            "features": [
+              "Guías locales contigo",
+              "Cuidamos la seguridad en la ruta"
+            ]
+          }
         }
       }
     },
@@ -682,6 +820,51 @@
         "wingfoil": "Setup de Wingfoil",
         "surfboard": "Tabla de surf",
         "sup": "Tabla SUP"
+      },
+      "hero": {
+        "eyebrow": "Máncora, Perú",
+        "title": "Alquiler de Equipo en El Club"
+      },
+      "intro": {
+        "hoverAlt": "Rider llevando un wing y una tabla de foil en la playa"
+      },
+      "pricing": {
+        "privateTitle": "Tarifas de alquiler",
+        "privateDescription": "Alquila por día o por varios días. El equipo de kitesurf también se alquila por hora."
+      },
+      "benefits": {
+        "title": "Beneficios",
+        "subtitle": "Equipo confiable sin pagar exceso de equipaje"
+      },
+      "steps": {
+        "title": "Cómo funciona el alquiler",
+        "subtitle": "Elige tu equipo, navega y devuélvelo. Sin complicaciones.",
+        "items": {
+          "choose": {
+            "title": "Elige tu equipo",
+            "label": "Paso 1",
+            "features": [
+              "Kitesurf, wingfoil, surf o SUP",
+              "Por día, 3 días o 7 días"
+            ]
+          },
+          "check": {
+            "title": "Lo dejamos listo",
+            "label": "Paso 2",
+            "features": [
+              "Equipo revisado y preparado cada mañana",
+              "Barras, líneas y leashes inspeccionados"
+            ]
+          },
+          "ride": {
+            "title": "Navega y devuélvelo",
+            "label": "Paso 3",
+            "features": [
+              "Úsalo todo el día",
+              "Devuélvelo al terminar"
+            ]
+          }
+        }
       }
     },
     "surfSup": {

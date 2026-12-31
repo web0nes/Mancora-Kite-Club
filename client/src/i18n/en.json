@@ -36,7 +36,8 @@
     "title": "Mancora Kite Club",
     "eyebrow": "Mancora, Peru",
     "subtitle": "Kitesurf / Wingfoil in Máncora + beginner/pro + safety + coaching + video analysis",
-    "cta": "Book on WhatsApp"
+    "cta": "Book on WhatsApp",
+    "whatsappMessage": "Hi WebOnes, I saw the Mancora Kite Club website. I'd like information and a quote for a similar website, an information management system or other software."
   },
   "community": {
     "label": "The Vibe",
@@ -649,7 +650,65 @@
       "cardTitle": "Advanced Wave Riding Coaching",
       "cardDescription": "Advanced wave coaching. Includes transport to the best spots in northern Peru.",
       "priceSuffix": " / session",
-      "cta": "Book Coaching"
+      "cta": "Book Coaching",
+      "hero": {
+        "eyebrow": "Máncora, Peru",
+        "title": "Wave Riding Coaching at The Club"
+      },
+      "intro": {
+        "hoverAlt": "Kitesurfer riding a wave in northern Peru"
+      },
+      "pricing": {
+        "privateTitle": "One-on-one coaching sessions",
+        "privateDescription": "Advanced coaching with local pros and video analysis, one session at a time."
+      },
+      "private": {
+        "session": {
+          "title": "Wave Riding Session",
+          "duration": "One-on-one session",
+          "price": "$80 USD / session",
+          "features": [
+            "Transport to the best spot of the day",
+            "Personalized coaching with local pros",
+            "Frame-by-frame video review",
+            "For intermediate and advanced riders"
+          ]
+        }
+      },
+      "benefits": {
+        "title": "Benefits",
+        "subtitle": "Everything you need to take your wave riding further"
+      },
+      "steps": {
+        "title": "How your session works",
+        "subtitle": "From choosing the spot to reviewing your waves on video.",
+        "items": {
+          "spot": {
+            "title": "We pick the spot",
+            "label": "Step 1",
+            "features": [
+              "We check live swell and wind data",
+              "We drive you to the best break of the day"
+            ]
+          },
+          "water": {
+            "title": "You ride, we coach",
+            "label": "Step 2",
+            "features": [
+              "Timing and positioning",
+              "Wave reading and selection"
+            ]
+          },
+          "video": {
+            "title": "We review the video",
+            "label": "Step 3",
+            "features": [
+              "Frame-by-frame analysis",
+              "You see exactly where to improve"
+            ]
+          }
+        }
+      }
     },
     "tripsDownwinds": {
       "title": "Trips & Downwinds",
@@ -658,12 +717,91 @@
         "dayTrips": {
           "title": "Day Trips / Spot Trips",
           "description": "Explore the best wave spots and enjoy surf safaris along northern Peru.",
-          "price": "$50 - $60 USD / day"
+          "price": "$50 - $60 USD / day",
+          "duration": "1 day",
+          "features": [
+            "The best wave spots in northern Peru",
+            "Surf safaris along the coast",
+            "We handle transport and spotting"
+          ]
         },
         "downwinds": {
           "title": "Guided Downwinds",
           "description": "Exciting downwind routes with complete logistical support.",
-          "price": "$50 - $60 USD / day"
+          "price": "$50 - $60 USD / day",
+          "duration": "1 day",
+          "features": [
+            "Guided coastal routes",
+            "4×4 support vehicles",
+            "Boat safety on every route"
+          ]
+        },
+        "threeDays": {
+          "title": "3-Day Kitesurf Trip",
+          "duration": "3 consecutive days",
+          "price": "$160 USD",
+          "features": [
+            "3 kite safaris, one per day",
+            "3 technical sessions with analysis",
+            "Professional photos every day",
+            "Transport, snacks and water"
+          ]
+        },
+        "sevenDays": {
+          "title": "7-Day Kitesurf Experience",
+          "duration": "7 days",
+          "price": "$350 USD",
+          "features": [
+            "7 kite safaris to the best spots",
+            "7 personalized technical sessions",
+            "Video analysis and session review",
+            "Daily photos and drone video"
+          ]
+        }
+      },
+      "hero": {
+        "eyebrow": "Máncora, Peru",
+        "title": "Trips & Downwinds with The Club"
+      },
+      "intro": {
+        "hoverAlt": "Riders walking to the water at a remote beach"
+      },
+      "pricing": {
+        "privateTitle": "Pick your trip",
+        "privateDescription": "From a one-day escape to a full week on the coast. For intermediate and advanced riders."
+      },
+      "benefits": {
+        "title": "Benefits",
+        "subtitle": "Everything taken care of so you can focus on riding"
+      },
+      "steps": {
+        "title": "How your trip works",
+        "subtitle": "You bring the energy, we take care of the logistics.",
+        "items": {
+          "route": {
+            "title": "We plan the route",
+            "label": "Step 1",
+            "features": [
+              "We check wind and swell",
+              "We choose spots for your level"
+            ]
+          },
+          "transport": {
+            "title": "We take you there",
+            "label": "Step 2",
+            "features": [
+              "Transport from Máncora",
+              "Support vehicles on downwinds"
+            ]
+          },
+          "ride": {
+            "title": "You ride, we follow",
+            "label": "Step 3",
+            "features": [
+              "Local guides with you",
+              "We look after safety on the route"
+            ]
+          }
         }
       }
     },
@@ -682,6 +820,51 @@
         "wingfoil": "Wingfoil Setup",
         "surfboard": "Surfboard",
         "sup": "SUP Board"
+      },
+      "hero": {
+        "eyebrow": "Máncora, Peru",
+        "title": "Gear Rental at The Club"
+      },
+      "intro": {
+        "hoverAlt": "Rider carrying a wing and a foil board on the beach"
+      },
+      "pricing": {
+        "privateTitle": "Rental rates",
+        "privateDescription": "Rent by the day or for several days. Kitesurf gear is also available by the hour."
+      },
+      "benefits": {
+        "title": "Benefits",
+        "subtitle": "Reliable gear without paying for excess baggage"
+      },
+      "steps": {
+        "title": "How renting works",
+        "subtitle": "Pick your gear, ride, and return it. No hassle.",
+        "items": {
+          "choose": {
+            "title": "Pick your setup",
+            "label": "Step 1",
+            "features": [
+              "Kitesurf, wingfoil, surf or SUP",
+              "By the day, 3 days or 7 days"
+            ]
+          },
+          "check": {
+            "title": "We get it ready",
+            "label": "Step 2",
+            "features": [
+              "Gear checked and prepped every morning",
+              "Bars, lines and leashes inspected"
+            ]
+          },
+          "ride": {
+            "title": "Ride and return it",
+            "label": "Step 3",
+            "features": [
+              "Use it all day",
+              "Bring it back when you are done"
+            ]
+          }
+        }
       }
     },
     "surfSup": {

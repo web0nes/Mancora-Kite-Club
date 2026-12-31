@@ -1,10 +1,16 @@
 import { motion } from "framer-motion"
 import { KITESURF_CONFIG, translateClassItem } from "./classesData"
-import { buildClassInquiryMessage, buildWhatsAppUrl } from "../../lib/whatsapp"
+import { buildClassInquiryMessage, buildRentalInquiryMessage, buildTripInquiryMessage, buildWhatsAppUrl } from "../../lib/whatsapp"
 import { useI18n } from "../../app/providers/i18nContext"
+
+const INQUIRY_BUILDERS = {
+  rental: buildRentalInquiryMessage,
+  trip: buildTripInquiryMessage,
+}
 
 function ClassCard({ item, index }) {
   const { t } = useI18n()
+  const buildInquiryMessage = INQUIRY_BUILDERS[item.inquiryType] || buildClassInquiryMessage
 
   return (
     <motion.div
@@ -25,7 +31,7 @@ function ClassCard({ item, index }) {
           <img
             src={item.hoverImage}
             alt={item.title}
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 hover:opacity-100"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
       </div>
@@ -42,7 +48,7 @@ function ClassCard({ item, index }) {
           ))}
         </ul>
         <a
-          href={buildWhatsAppUrl(buildClassInquiryMessage(item))}
+          href={buildWhatsAppUrl(buildInquiryMessage(item))}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#8ac43f] px-6 py-3 font-bold text-[#071a19] transition hover:bg-white"
@@ -73,7 +79,7 @@ function ClassCard({ item, index }) {
 function ClassesPricing({ config = KITESURF_CONFIG }) {
   const { t } = useI18n()
   const privateClasses = config.privateClasses.map((item) => translateClassItem(item, t))
-  const semiPrivateClasses = config.semiPrivateClasses.map((item) => translateClassItem(item, t))
+  const semiPrivateClasses = (config.semiPrivateClasses || []).map((item) => translateClassItem(item, t))
 
   return (
     <section className="relative bg-gradient-to-b from-[#0f2e2c] to-[#071a19] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-28">
@@ -94,33 +100,40 @@ function ClassesPricing({ config = KITESURF_CONFIG }) {
         </p>
       </motion.div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4">
+      <div className={privateClasses.length === 1
+        ? "mx-auto grid max-w-md grid-cols-1"
+        : "mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4"}
+      >
         {privateClasses.map((item, index) => (
           <ClassCard key={item.id} item={item} index={index} />
         ))}
       </div>
 
-      {/* Semi-Private Classes Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="mx-auto mt-24 mb-16 max-w-3xl text-center sm:mb-20"
-      >
-        <h2 className="text-2xl font-bold tracking-[0.2em] sm:text-3xl md:text-4xl lg:text-5xl">
-          {t(`${config.classesNs}.pricing.semiPrivateTitle`)}
-        </h2>
-        <p className="mt-6 text-sm leading-relaxed text-white/70 sm:text-base md:text-lg">
-          {t(`${config.classesNs}.pricing.semiPrivateDescription`)}
-        </p>
-      </motion.div>
+      {semiPrivateClasses.length > 0 && (
+        <>
+          {/* Semi-Private Classes Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mx-auto mt-24 mb-16 max-w-3xl text-center sm:mb-20"
+          >
+            <h2 className="text-2xl font-bold tracking-[0.2em] sm:text-3xl md:text-4xl lg:text-5xl">
+              {t(`${config.classesNs}.pricing.semiPrivateTitle`)}
+            </h2>
+            <p className="mt-6 text-sm leading-relaxed text-white/70 sm:text-base md:text-lg">
+              {t(`${config.classesNs}.pricing.semiPrivateDescription`)}
+            </p>
+          </motion.div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4">
-        {semiPrivateClasses.map((item, index) => (
-          <ClassCard key={item.id} item={item} index={index} />
-        ))}
-      </div>
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4">
+            {semiPrivateClasses.map((item, index) => (
+              <ClassCard key={item.id} item={item} index={index} />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   )
 }

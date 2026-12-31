@@ -35,6 +35,34 @@ const {
   surfSupGallery1, surfSupGallery2, surfSupGallery3, surfSupGallery4,
   surfSupGallery5, surfSupGallery6, surfSupGallery7, surfSupGallery8,
   surfSupGallery9, surfSupGallery10, surfSupGallery11, surfSupGallery12,
+
+  // WAVE RIDING COACHING
+  heroWave, introWave, introWaveHover, waveSession,
+  waveSessionHover, waveStepSpot, waveStepSpotHover, waveStepWater,
+  waveStepWaterHover, waveStepVideo, waveStepVideoHover, waveGallery1,
+  waveGallery2, waveGallery3, waveGallery4, waveGallery5,
+  waveGallery6, waveGallery7, waveGallery8, waveGallery9,
+  waveGallery10, waveGallery11, waveGallery12,
+
+  // RENT GEAR
+  heroRent, introRent, introRentHover, rentKitesurf,
+  rentKitesurfHover, rentWingfoil, rentWingfoilHover, rentSurfboard,
+  rentSurfboardHover, rentSup, rentSupHover, rentStepChoose,
+  rentStepChooseHover, rentStepCheck, rentStepCheckHover, rentStepRide,
+  rentStepRideHover, rentGallery1, rentGallery2, rentGallery3,
+  rentGallery4, rentGallery5, rentGallery6, rentGallery7,
+  rentGallery8, rentGallery9, rentGallery10, rentGallery11,
+  rentGallery12,
+
+  // TRIPS & DOWNWINDS
+  heroTrips, introTrips, introTripsHover, tripDay,
+  tripDayHover, tripDownwind, tripDownwindHover, tripThreeDays,
+  tripThreeDaysHover, tripSevenDays, tripSevenDaysHover, tripStepRoute,
+  tripStepRouteHover, tripStepTransport, tripStepTransportHover, tripStepRide,
+  tripStepRideHover, tripGallery1, tripGallery2, tripGallery3,
+  tripGallery4, tripGallery5, tripGallery6, tripGallery7,
+  tripGallery8, tripGallery9, tripGallery10, tripGallery11,
+  tripGallery12,
 } = componentImages["sections/ClassesPage/classesData.js"]
 // HERO
 // INTRO
@@ -176,14 +204,33 @@ export const CLASSES_GALLERY = [
 ]
 
 export function translateClassItem(item, t) {
+  if (item.rates) {
+    return translateRentalItem(item, t)
+  }
+
   const features = t(item.featuresKey)
 
   return {
     ...item,
     title: t(item.titleKey),
     duration: t(item.durationKey),
-    price: t(item.priceKey),
+    price: item.priceKey ? t(item.priceKey) : undefined,
     features: Array.isArray(features) ? features : [],
+  }
+}
+
+// The day rate is the headline price; the other rates are listed below it.
+function translateRentalItem(item, t) {
+  const rates = item.rates.map(({ labelKey, price }) => ({ labelKey, label: t(labelKey), price }))
+  const dayRate = rates.find(({ labelKey }) => labelKey.endsWith(".oneDay"))
+
+  return {
+    ...item,
+    rates,
+    title: t(item.titleKey),
+    duration: dayRate.label,
+    price: dayRate.price,
+    features: rates.filter((rate) => rate !== dayRate).map(({ label, price }) => `${label}: ${price}`),
   }
 }
 
@@ -366,6 +413,223 @@ export const SURFSUP_GALLERY = [
 ]
 
 /* ============================================================
+   WAVE RIDING COACHING DATA (template reuse)
+============================================================ */
+export const WAVE_RIDING_SESSIONS = [
+  {
+    id: "session",
+    titleKey: "classes.waveRiding.private.session.title",
+    durationKey: "classes.waveRiding.private.session.duration",
+    priceKey: "classes.waveRiding.private.session.price",
+    image: waveSession,
+    hoverImage: waveSessionHover,
+    featuresKey: "classes.waveRiding.private.session.features"
+  }
+]
+
+export const WAVE_RIDING_STEPS = [
+  {
+    id: "spot",
+    titleKey: "classes.waveRiding.steps.items.spot.title",
+    durationKey: "classes.waveRiding.steps.items.spot.label",
+    image: waveStepSpot,
+    hoverImage: waveStepSpotHover,
+    featuresKey: "classes.waveRiding.steps.items.spot.features"
+  },
+  {
+    id: "water",
+    titleKey: "classes.waveRiding.steps.items.water.title",
+    durationKey: "classes.waveRiding.steps.items.water.label",
+    image: waveStepWater,
+    hoverImage: waveStepWaterHover,
+    featuresKey: "classes.waveRiding.steps.items.water.features"
+  },
+  {
+    id: "video",
+    titleKey: "classes.waveRiding.steps.items.video.title",
+    durationKey: "classes.waveRiding.steps.items.video.label",
+    image: waveStepVideo,
+    hoverImage: waveStepVideoHover,
+    featuresKey: "classes.waveRiding.steps.items.video.features"
+  }
+]
+
+export const WAVE_RIDING_GALLERY = [
+  waveGallery1, waveGallery2, waveGallery3, waveGallery4,
+  waveGallery5, waveGallery6, waveGallery7, waveGallery8,
+  waveGallery9, waveGallery10, waveGallery11, waveGallery12,
+]
+
+/* ============================================================
+   RENT GEAR DATA (template reuse)
+   Rates live here only: the rental page and the table in
+   RentGear.jsx both read them.
+============================================================ */
+export const RENTAL_GEAR = [
+  {
+    id: "kitesurf",
+    titleKey: "classes.rentGear.items.kitesurf",
+    image: rentKitesurf,
+    hoverImage: rentKitesurfHover,
+    inquiryType: "rental",
+    rates: [
+      { labelKey: "classes.rentGear.table.oneHour", price: "$30 USD" },
+      { labelKey: "classes.rentGear.table.oneDay", price: "$60 USD" },
+      { labelKey: "classes.rentGear.table.threeDays", price: "$160 USD" },
+      { labelKey: "classes.rentGear.table.sevenDays", price: "$350 USD" }
+    ]
+  },
+  {
+    id: "wingfoil",
+    titleKey: "classes.rentGear.items.wingfoil",
+    image: rentWingfoil,
+    hoverImage: rentWingfoilHover,
+    inquiryType: "rental",
+    rates: [
+      { labelKey: "classes.rentGear.table.oneDay", price: "$60 USD" },
+      { labelKey: "classes.rentGear.table.threeDays", price: "$160 USD" },
+      { labelKey: "classes.rentGear.table.sevenDays", price: "$350 USD" }
+    ]
+  },
+  {
+    id: "surfboard",
+    titleKey: "classes.rentGear.items.surfboard",
+    image: rentSurfboard,
+    hoverImage: rentSurfboardHover,
+    inquiryType: "rental",
+    rates: [
+      { labelKey: "classes.rentGear.table.oneDay", price: "$15 USD" },
+      { labelKey: "classes.rentGear.table.threeDays", price: "$40 USD" },
+      { labelKey: "classes.rentGear.table.sevenDays", price: "$80 USD" }
+    ]
+  },
+  {
+    id: "sup",
+    titleKey: "classes.rentGear.items.sup",
+    image: rentSup,
+    hoverImage: rentSupHover,
+    inquiryType: "rental",
+    rates: [
+      { labelKey: "classes.rentGear.table.oneDay", price: "$30 USD" },
+      { labelKey: "classes.rentGear.table.threeDays", price: "$75 USD" },
+      { labelKey: "classes.rentGear.table.sevenDays", price: "$150 USD" }
+    ]
+  }
+]
+
+export const RENTAL_STEPS = [
+  {
+    id: "choose",
+    titleKey: "classes.rentGear.steps.items.choose.title",
+    durationKey: "classes.rentGear.steps.items.choose.label",
+    image: rentStepChoose,
+    hoverImage: rentStepChooseHover,
+    featuresKey: "classes.rentGear.steps.items.choose.features"
+  },
+  {
+    id: "check",
+    titleKey: "classes.rentGear.steps.items.check.title",
+    durationKey: "classes.rentGear.steps.items.check.label",
+    image: rentStepCheck,
+    hoverImage: rentStepCheckHover,
+    featuresKey: "classes.rentGear.steps.items.check.features"
+  },
+  {
+    id: "ride",
+    titleKey: "classes.rentGear.steps.items.ride.title",
+    durationKey: "classes.rentGear.steps.items.ride.label",
+    image: rentStepRide,
+    hoverImage: rentStepRideHover,
+    featuresKey: "classes.rentGear.steps.items.ride.features"
+  }
+]
+
+export const RENTAL_GALLERY = [
+  rentGallery1, rentGallery2, rentGallery3, rentGallery4,
+  rentGallery5, rentGallery6, rentGallery7, rentGallery8,
+  rentGallery9, rentGallery10, rentGallery11, rentGallery12,
+]
+
+/* ============================================================
+   TRIPS & DOWNWINDS DATA (template reuse)
+============================================================ */
+export const TRIP_PACKAGES = [
+  {
+    id: "dayTrips",
+    titleKey: "classes.tripsDownwinds.items.dayTrips.title",
+    durationKey: "classes.tripsDownwinds.items.dayTrips.duration",
+    priceKey: "classes.tripsDownwinds.items.dayTrips.price",
+    image: tripDay,
+    hoverImage: tripDayHover,
+    inquiryType: "trip",
+    featuresKey: "classes.tripsDownwinds.items.dayTrips.features"
+  },
+  {
+    id: "downwinds",
+    titleKey: "classes.tripsDownwinds.items.downwinds.title",
+    durationKey: "classes.tripsDownwinds.items.downwinds.duration",
+    priceKey: "classes.tripsDownwinds.items.downwinds.price",
+    image: tripDownwind,
+    hoverImage: tripDownwindHover,
+    inquiryType: "trip",
+    featuresKey: "classes.tripsDownwinds.items.downwinds.features"
+  },
+  {
+    id: "threeDays",
+    titleKey: "classes.tripsDownwinds.items.threeDays.title",
+    durationKey: "classes.tripsDownwinds.items.threeDays.duration",
+    priceKey: "classes.tripsDownwinds.items.threeDays.price",
+    image: tripThreeDays,
+    hoverImage: tripThreeDaysHover,
+    inquiryType: "trip",
+    featuresKey: "classes.tripsDownwinds.items.threeDays.features"
+  },
+  {
+    id: "sevenDays",
+    titleKey: "classes.tripsDownwinds.items.sevenDays.title",
+    durationKey: "classes.tripsDownwinds.items.sevenDays.duration",
+    priceKey: "classes.tripsDownwinds.items.sevenDays.price",
+    image: tripSevenDays,
+    hoverImage: tripSevenDaysHover,
+    inquiryType: "trip",
+    featuresKey: "classes.tripsDownwinds.items.sevenDays.features"
+  }
+]
+
+export const TRIP_STEPS = [
+  {
+    id: "route",
+    titleKey: "classes.tripsDownwinds.steps.items.route.title",
+    durationKey: "classes.tripsDownwinds.steps.items.route.label",
+    image: tripStepRoute,
+    hoverImage: tripStepRouteHover,
+    featuresKey: "classes.tripsDownwinds.steps.items.route.features"
+  },
+  {
+    id: "transport",
+    titleKey: "classes.tripsDownwinds.steps.items.transport.title",
+    durationKey: "classes.tripsDownwinds.steps.items.transport.label",
+    image: tripStepTransport,
+    hoverImage: tripStepTransportHover,
+    featuresKey: "classes.tripsDownwinds.steps.items.transport.features"
+  },
+  {
+    id: "ride",
+    titleKey: "classes.tripsDownwinds.steps.items.ride.title",
+    durationKey: "classes.tripsDownwinds.steps.items.ride.label",
+    image: tripStepRide,
+    hoverImage: tripStepRideHover,
+    featuresKey: "classes.tripsDownwinds.steps.items.ride.features"
+  }
+]
+
+export const TRIP_GALLERY = [
+  tripGallery1, tripGallery2, tripGallery3, tripGallery4,
+  tripGallery5, tripGallery6, tripGallery7, tripGallery8,
+  tripGallery9, tripGallery10, tripGallery11, tripGallery12,
+]
+
+/* ============================================================
    DISCIPLINE CONFIGS — drive the shared template per service
 ============================================================ */
 export const KITESURF_CONFIG = {
@@ -426,4 +690,65 @@ export const SURFSUP_CONFIG = {
   privateClasses: SURFSUP_PRIVATE_CLASSES,
   semiPrivateClasses: SURFSUP_SEMI_PRIVATE_CLASSES,
   gallery: SURFSUP_GALLERY,
+}
+
+// `steps` replaces the class list in ClassesSteps for services that are not sold as a course.
+export const WAVE_RIDING_CONFIG = {
+  id: 'waveRiding',
+  copyNs: 'serviceCopy.waveRidingCoaching',
+  classesNs: 'classes.waveRiding',
+  heroPreset: 'wave',
+  hero: {
+    eyebrowKey: 'classes.waveRiding.hero.eyebrow',
+    titleKey: 'classes.waveRiding.hero.title',
+    image: heroWave,
+    imageClassName: 'object-center',
+  },
+  intro: {
+    image: introWave,
+    hoverImage: introWaveHover,
+  },
+  privateClasses: WAVE_RIDING_SESSIONS,
+  steps: WAVE_RIDING_STEPS,
+  gallery: WAVE_RIDING_GALLERY,
+}
+
+export const RENT_GEAR_CONFIG = {
+  id: 'rentGear',
+  copyNs: 'serviceCopy.rentGear',
+  classesNs: 'classes.rentGear',
+  heroPreset: 'rental',
+  hero: {
+    eyebrowKey: 'classes.rentGear.hero.eyebrow',
+    titleKey: 'classes.rentGear.hero.title',
+    image: heroRent,
+    imageClassName: 'object-center',
+  },
+  intro: {
+    image: introRent,
+    hoverImage: introRentHover,
+  },
+  privateClasses: RENTAL_GEAR,
+  steps: RENTAL_STEPS,
+  gallery: RENTAL_GALLERY,
+}
+
+export const TRIPS_DOWNWINDS_CONFIG = {
+  id: 'tripsDownwinds',
+  copyNs: 'serviceCopy.tripsDownwinds',
+  classesNs: 'classes.tripsDownwinds',
+  heroPreset: 'downwind',
+  hero: {
+    eyebrowKey: 'classes.tripsDownwinds.hero.eyebrow',
+    titleKey: 'classes.tripsDownwinds.hero.title',
+    image: heroTrips,
+    imageClassName: 'object-center',
+  },
+  intro: {
+    image: introTrips,
+    hoverImage: introTripsHover,
+  },
+  privateClasses: TRIP_PACKAGES,
+  steps: TRIP_STEPS,
+  gallery: TRIP_GALLERY,
 }

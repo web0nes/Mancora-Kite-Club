@@ -1,8 +1,9 @@
 export const WHATSAPP_NUMBER = '51996557689'
+export const WEBONES_WHATSAPP_NUMBER = '51924112145'
 
-export function buildWhatsAppUrl(message = '') {
+export function buildWhatsAppUrl(message = '', phone = WHATSAPP_NUMBER) {
   const encodedMessage = encodeURIComponent(message ?? '')
-  return `https://api.whatsapp.com/send/?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}&type=phone_number&app_absent=0`
+  return `https://api.whatsapp.com/send/?phone=${phone}&text=${encodedMessage}&type=phone_number&app_absent=0`
 }
 
 export function buildClassInquiryMessage(classItem) {
@@ -14,6 +15,15 @@ export function buildClassInquiryMessage(classItem) {
     : '...'
 
   return `Hi! I'd like more information about this class: ${title}. Duration: ${duration}. Price: ${price}. Includes: ${features}.`
+}
+
+export function buildRentalInquiryMessage(item) {
+  const rates = item.rates.map(({ label, price }) => `${label} ${price}`).join(', ')
+  return `Hi! I'd like more information about renting: ${item.title}. Rates: ${rates}.`
+}
+
+export function buildTripInquiryMessage(item) {
+  return `Hi! I'd like more information about this trip: ${item.title}. Duration: ${item.duration}. Price: ${item.price}. Includes: ${item.features.join(', ')}.`
 }
 
 export function defaultInquiryMessage(context) {
